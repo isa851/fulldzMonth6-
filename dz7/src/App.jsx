@@ -1,35 +1,16 @@
-import { useState } from "react";
+import { Store } from "./store";
 
-export default function LoginForm() {
-  const [email, setEmail] = useState("eve.holt@reqres.in");
-  const [password, setPassword] = useState("cityslicka");
-  const [message, setMessage] = useState("");
+export default function App() {
+  const {
+    message,
+    setEmail,
+    setPassword,
+    login,
+  } = Store();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    try {
-      const response = await fetch("https://reqres.in/api/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": "reqres-free-v1",
-        },
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        localStorage.setItem("token", data.token);
-        setMessage("Вход успешен! Токен сохранён.");
-      } else {
-        setMessage(`Ошибка: ${data.error}`);
-      }
-    } catch (error) {
-      setMessage("Ошибка сети!");
-      console.error(error);
-    }
+    login();
   };
 
   return (
@@ -39,16 +20,21 @@ export default function LoginForm() {
           <input
             type="email"
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
           />
         </div>
+
         <div>
           <input
             type="password"
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="Пароль"
           />
         </div>
+
         <button type="submit">Войти</button>
       </form>
+
       {message && <p>{message}</p>}
     </div>
   );
