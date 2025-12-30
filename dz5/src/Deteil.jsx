@@ -1,28 +1,24 @@
-import { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { Store } from "./Store";
+import { useLocation, useNavigate } from "react-router-dom";
 
-function Deteil() {
-  const { id } = useParams();
+function Detail() {
+  const { state: data } = useLocation();
   const navigate = useNavigate();
-  const { user, fetchUserById } = Store();
 
-  useEffect(() => {
-    fetchUserById(id);
-  }, [id, fetchUserById]);
+  if (!data) {
+    return <h2>Пользователь не найден</h2>;
+  }
 
   return (
     <div>
-      <h1>{user?.name?.firstname}</h1>
-      <h1>{user?.username}</h1>
-      <h1>{user?.email}</h1>
-      <h1>{user?.phone}</h1>
-
       <button onClick={() => navigate("/")}>
         Go back
       </button>
+      <h1>{data.name.firstname}</h1>
+      <h1>{data.username}</h1>
+      <h1>{data.email}</h1>
+      <h1>{data.phone}</h1>
     </div>
   );
 }
 
-export default Deteil;
+export default Detail;

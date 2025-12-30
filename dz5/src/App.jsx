@@ -1,17 +1,14 @@
-import Home from "./Home";
-import Deteil from "./Deteil";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import Home from "./Home";
+import Detail from "./Deteil";
 
 function App() {
   return (
     <BrowserRouter>
-    <Header/>                                                                                                                   
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/user/:id" element={<Deteil />} />
+        <Route path="/deteil/:id" element={<Detail />} />
       </Routes>
-      <Footer/>
     </BrowserRouter>
   );
 }

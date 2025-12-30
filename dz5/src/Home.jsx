@@ -1,24 +1,25 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Store } from "./Store";
+import { useStore } from "./store";
 
 function Home() {
-  const { users, fetchUsers } = Store();
+  const { users, fetchUsers } = useStore();
 
   useEffect(() => {
     fetchUsers();
-  }, [fetchUsers]);
+  }, []);
 
   return (
     <div>
-      {users.map((user) => (
-        <div key={user.id}>
-          <h1>
-            <Link to={`/user/${user.id}`}>
-              {user.name?.firstname} - {user.username}
-            </Link>
-          </h1>
-        </div>
+      {users.map((data) => (
+        <Link
+          key={data.id}
+          to={`/deteil/${data.id}`}
+          state={data}
+          style={{ display: "block", marginBottom: 12 }}
+        >
+          <h1>{data.username}</h1>
+        </Link>
       ))}
     </div>
   );

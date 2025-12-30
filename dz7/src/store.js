@@ -1,41 +1,27 @@
 import { create } from "zustand";
 import axios from "axios";
 
-export const Store = create((set) => ({
-  email: "eve.holt@reqres.in",
-  password: "cityslicka",
+export const useAuthStore = create((set) => ({
   message: "",
 
-  setEmail: (email) => set({ email }),
-  setPassword: (password) => set({ password }),
-
-  login: async () => {
+  login: async (email, password) => {
     try {
-      const response = await axios.post(
+      const { data } = await axios.post(
         "https://reqres.in/api/login",
-        {
-          email: Store.getState().email,
-          password: Store.getState().password,
-        },
+        { email, password },
         {
           headers: {
-            "Content-Type": "application/json",
             "x-api-key": "reqres-free-v1",
           },
         }
       );
 
-      const data = response.data;
-
       localStorage.setItem("token", data.token);
       set({ message: "Вход успешен! Токен сохранён." });
     } catch (error) {
-      if (error.response) {
-        set({ message: error.response.data.error });
-      } else {
-        set({ message: "Ошибка сети!" });
-      }
-      console.error(error);
+      set({
+        message: error.response?.data?.error || "Ошибка",
+      });
     }
   },
 }));
